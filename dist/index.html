@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f6">
+<title>琴序 · 钢琴和弦练习室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <defs>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.7" y="2" width="6.6" height="13" rx="3.3"/><path d="M5 10V12A7 7 0 0 0 19 12V10M12 19V22M8 22H16"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.6 12 21 13L8 21Q6 22 6 20Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q24 12 19 18"/></symbol>
+ <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11h1"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9Q9.3 6.8 12 6.8C16.1 6.8 15.6 11 13.3 11.9Q12 12.4 12 14M12 17h.05"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16L3 21L8 20L21 7L17 3ZM14 6L18 10M13 21H21"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 11V9Q3 6 6 6H20L17 3M20 6L17 9M21 13V15Q21 18 18 18H4L7 21M4 18L7 15"/></symbol>
+ <symbol id="i-met" viewBox="0 0 24 24"><path d="M4 21L10 3H14L20 21ZM6 16H18M11 16L20 5M16 7L19 10"/></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M8 17V5L20 3V15M8 9L20 7"/><ellipse cx="5" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+ <symbol id="i-mind" viewBox="0 0 24 24"><path d="M6 18C4 18 2 16 2 14Q2 12 4 11Q2 6 7 6Q7 2 12 4Q17 2 17 6Q22 6 20 11Q22 12 22 14Q22 18 18 18Q16 22 12 19Q8 22 6 18ZM12 4V19M7 6Q7 9 9 9M17 6Q17 9 15 9M4 11L7 12M20 11L17 12M6 18Q6 15 9 15M18 18Q18 15 15 15"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 5V11H9M3.3 11A9 9 0 1 1 5 18"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6H6C11 6 13 18 18 18H21M3 18H6C11 18 13 6 18 6H21M17 2L21 6L17 10M17 14L21 18L17 22"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9"/></symbol>
+ </defs>
+</svg>
+<header class="top"><div class="shell topinner">
+ <div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="0" width="40" height="40" rx="12" fill="#08695e"/><g fill="white"><path d="M7 13H12V25H14V31H7Z"/><path d="M14.5 9H20V23H22V31H15.8V23H14.5Z"/><path d="M23 10Q31 10 33 7V31H24V22H23Z"/></g></svg><strong>琴序</strong><span>钢琴和弦练习室</span></div>
+ <div class="modes" role="group" aria-label="选择模式"><button id="learn" aria-pressed="true"><svg><use href="#i-music"/></svg>转位练习</button><button id="test" aria-pressed="false"><svg><use href="#i-mind"/></svg>记忆自测</button></div>
+ <div class="navtools"><button id="print" title="打印当前谱面" aria-label="打印"><svg><use href="#i-printer"/></svg><span>打印</span></button><button id="help" aria-label="练习说明" title="练习说明"><svg><use href="#i-help"/></svg><span>使用说明</span></button></div>
+</div></header>
+<main class="shell">
+ <section class="tools" aria-label="练习设置">
+  <div class="toolgroup choose"><span class="chordsLabel">和弦</span><label class="drop mainpick"><select id="preset" aria-label="预设和弦进行"></select></label><button class="soft" id="edit"><svg><use href="#i-edit"/></svg>编排</button></div>
+  <div class="hand" role="group" aria-label="演奏方式"><button id="duo" aria-pressed="true">双手</button><button id="solo" aria-pressed="false">仅左手</button></div>
+  <div class="toolgroup time"><label class="drop"><select id="meter" aria-label="拍号"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
+   <label class="drop"><select id="division" aria-label="每小节的和弦组数"></select></label>
+   <div class="tempo"><button data-delta="-5" aria-label="减慢速度">−</button><input type="number" id="bpm" value="60" min="35" max="180" aria-label="每分钟四分音符数"><label for="bpm">BPM</label><button data-delta="5" aria-label="加快速度">+</button></div>
+  </div>
+  <div class="toolgroup audio">
+   <button class="tool" id="met" aria-label="节拍器" title="节拍器" aria-pressed="false"><svg><use href="#i-met"/></svg></button>
+   <button class="tool" id="loop" aria-label="循环播放" title="循环播放" aria-pressed="false"><svg><use href="#i-repeat"/></svg></button>
+   <button id="play" class="primary"><svg><use href="#i-play"/></svg>连奏</button>
+  </div>
+ </section>
+ <div class="figurebar">
+   <label class="patternLabel">和弦排列 <span class="drop"><select id="voicing" aria-label="和弦排列"></select></span></label>
+   <label class="patternLabel">伴奏型 <span class="drop"><select id="pattern" aria-label="伴奏型"></select></span></label>
+   <form id="orderForm">
+    <label for="orderText">分解顺序</label>
+    <div class="orderInput"><input id="orderText" type="text" maxlength="144" placeholder="123432" autocomplete="off" spellcheck="false" aria-label="分解顺序"><button type="submit" id="applyOrder">应用</button></div>
+   </form>
+   <button type="button" class="textBtn" id="example" title="保留和弦，使用原位、仅左手、开放排列及三连音">左手示例 123432</button>
+   <button id="listen" aria-expanded="false" class="soft" aria-controls="audition"><svg><use href="#i-mic"/></svg><span id="listenText">听辨练习</span></button>
+ </div>
+ <div class="arrangeInfo">
+   <span class="drop" id="rhythmBox" hidden><select id="rhythm" aria-label="分解节奏"></select></span>
+   <span id="normalHint">数字按键位从低到高编号。输入 123432 逐音弹，用 1[23][23] 弹圆舞曲。</span>
+   <div id="styleNote" hidden><span id="patternText"></span><label><input type="checkbox" id="overlay">转位对照</label></div>
+   <button id="clearVoices" class="textBtn" hidden>清除单组排列</button>
+ </div>
+ <div class="error" role="alert" id="orderError" hidden></div>
+ <div class="printPart"></div>
+ <section id="audition" aria-label="听辨练习" hidden>
+  <div class="listenRow">
+   <button id="power" class="primary"><svg><use href="#i-mic"/></svg><span>开启麦克风</span></button>
+   <button class="soft" id="tune" aria-expanded="false">校准</button>
+   <button class="soft" id="pads" aria-pressed="false">屏幕试弹</button>
+   <span class="rowspace"></span>
+   <label class="drop"><select aria-label="当前练习组" id="target"></select></label>
+   <label class="drop"><select aria-label="听辨方式" id="match"><option value="all">同时按键</option><option value="each">逐音检查</option></select></label>
+   <label class="check"><input type="checkbox" id="autoStep" checked>答对后继续</label>
+   <button class="soft" id="resetKeys">重试</button>
+   <button class="xclose" id="shut" aria-label="关闭听辨练习"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="listenInfo">
+   <div class="volume" id="meterBox" hidden><div class="level"><i id="level"></i><b id="threshold"></b></div><span id="db">静音</span></div>
+   <span id="sourceInfo"></span><span class="outcome" aria-live="polite" id="grade"></span>
+  </div>
+  <div id="calPanel" hidden>
+    <div class="calFlex">
+     <div class="calText"><strong>校准钢琴与环境</strong><span id="guide">先保持安静 2 秒，再单独弹中央 C（C4）并保持约 1 秒。请松开延音踏板。</span></div>
+     <div class="tuner">
+      <b id="pitchName">C4</b>
+      <div class="dial"><div><i id="needle"></i></div><span>偏低</span><span>准</span><span>偏高</span></div>
+      <span id="pitchInfo">等待收音</span>
+     </div>
+     <button class="primary" id="runCal">开启并校准</button>
+    </div>
+    <div class="calFlex small">
+     <label>标准音 A4 <input type="number" id="referenceHz" step=".1" min="415" max="466" value="440"> Hz</label>
+     <label>收音门限 <input type="range" min="-80" max="-22" value="-58" id="gate"><span id="gateValue"></span></label>
+     <button id="resetTune" class="textBtn">恢复默认</button>
+     <span>漏音时调低门限，环境音误触时调高。仅保存校准数值。</span>
+    </div>
+  </div>
+  <div class="privacy" id="privacy">声音仅在本机分析，不录音、不上传。请靠近钢琴，不踩延音踏板。网页示范播放时暂停判定。</div>
+ </section>
+ <div class="subline">
+   <div class="sequence" id="sequence" aria-label="当前和弦进行"></div>
+   <div class="actions">
+     <button id="home">全部原位</button><button id="smooth">就近转位</button>
+     <button id="shuffle" hidden><svg><use href="#i-shuffle"/></svg>换顺序</button><button id="reveal" hidden>全部揭晓</button>
+   </div>
+ </div>
+ <div id="cards" aria-label="和弦与琴键对照"></div>
+ <section class="legend" aria-label="图例">
+  <div class="colorkey" id="colorkey"></div>
+  <div class="fingerkey"><b>1</b> 拇指 <b>2</b> 食指 <b>3</b> 中指 <b>4</b> 无名指 <b>5</b> 小指</div>
+ </section>
+ <section class="coach"><div id="hint"></div><span class="keytip"><kbd>空格</kbd> 播放或停止</span></section>
+</main>
+<dialog id="panel" aria-labelledby="dTitle"><div class="dHead"><h2 id="dTitle"></h2><button class="tool" id="closeD" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="inside"></div></dialog>
+<div role="status" aria-live="polite" id="message"></div>
+<script src="d3.min.js"></script>
+<script src="glyphs.js"></script>
+<script src="music.js"></script>
+<script src="patterns.js"></script>
+<script src="pitch.js"></script>
+<script src="ear.js"></script>
+<script src="app.js"></script>
+</body></html>
